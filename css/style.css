@@ -1,0 +1,1771 @@
+/* ==========================================
+   CONFIGURACIÓN GENERAL
+========================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+}
+
+
+body {
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            #17172b 0%,
+            #090914 45%,
+            #020204 100%
+        );
+
+    color: white;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    overflow: hidden;
+
+    position: relative;
+
+}
+
+
+/* ==========================================
+   LÍNEAS DE MONITOR
+========================================== */
+
+.scanlines {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 50;
+
+    background:
+
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.025),
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+
+}
+
+
+/* ==========================================
+   RUIDO / INTERFERENCIA
+========================================== */
+
+.ruido {
+
+    position: fixed;
+
+    inset: -50%;
+
+    pointer-events: none;
+
+    z-index: 51;
+
+    opacity: 0.04;
+
+    background-image:
+
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+
+    animation:
+
+        ruidoMovimiento
+        0.15s
+        infinite;
+
+}
+
+
+@keyframes ruidoMovimiento {
+
+    0% {
+        transform: translate(0,0);
+    }
+
+    25% {
+        transform: translate(3%, -2%);
+    }
+
+    50% {
+        transform: translate(-2%, 3%);
+    }
+
+    75% {
+        transform: translate(2%, 2%);
+    }
+
+    100% {
+        transform: translate(0,0);
+    }
+
+}
+
+
+/* ==========================================
+   GLITCH GENERAL
+========================================== */
+
+#glitch {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 60;
+
+    opacity: 0;
+
+}
+
+
+.glitch-active {
+
+    animation:
+        glitchPantalla
+        0.25s
+        steps(2);
+}
+
+
+@keyframes glitchPantalla {
+
+    0% {
+
+        opacity: 0;
+
+    }
+
+    20% {
+
+        opacity: 0.15;
+
+        background: #7777ff;
+
+        transform:
+            translate(-5px, 2px);
+
+    }
+
+    40% {
+
+        opacity: 0;
+
+        transform:
+            translate(5px, -2px);
+
+    }
+
+    60% {
+
+        opacity: 0.1;
+
+        background: #ff5577;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ==========================================
+   PANTALLAS
+========================================== */
+
+.pantalla {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+}
+
+
+.pantalla.activa {
+
+    display: flex;
+
+    animation:
+
+        aparecer
+        0.8s
+        ease;
+
+}
+
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(1.03);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+/* ==========================================
+   TERMINAL
+========================================== */
+
+.terminal {
+
+    width: 90%;
+
+    max-width: 700px;
+
+    padding: 45px;
+
+    background:
+
+        rgba(
+            5,
+            5,
+            15,
+            0.94
+        );
+
+    border:
+
+        1px solid
+        #7777ff;
+
+    box-shadow:
+
+        0 0 15px #5555ff,
+
+        0 0 40px
+        rgba(
+            70,
+            70,
+            255,
+            0.25
+        ),
+
+        inset 0 0 40px
+        rgba(
+            80,
+            80,
+            255,
+            0.08
+        );
+
+    text-align: center;
+
+}
+
+
+/* ==========================================
+   TEXTO
+========================================== */
+
+.codigo {
+
+    color: #9999ff;
+
+    letter-spacing: 4px;
+
+    font-size: 14px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.linea {
+
+    width: 100%;
+
+    height: 1px;
+
+    background: #6666ff;
+
+    margin: 15px 0 30px;
+
+    box-shadow:
+
+        0 0 8px #5555ff;
+
+}
+
+
+h1 {
+
+    font-size: 45px;
+
+    letter-spacing: 7px;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+
+        0 0 10px #7777ff,
+
+        0 0 25px #5555ff;
+
+}
+
+
+h2 {
+
+    font-size: 25px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.texto {
+
+    color: #aaa;
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+
+}
+
+
+.alerta {
+
+    color: #ff5577;
+
+    margin-bottom: 30px;
+
+    animation:
+
+        parpadeo
+        1.5s
+        infinite;
+
+}
+
+
+.mini-texto {
+
+    margin-top: 25px;
+
+    color: #555;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   GLITCH EN TEXTO
+========================================== */
+
+.glitch-text {
+
+    position: relative;
+
+}
+
+
+.glitch-text::before,
+.glitch-text::after {
+
+    content: attr(data-text);
+
+    position: absolute;
+
+    left: 0;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    opacity: 0.7;
+
+}
+
+
+.glitch-text::before {
+
+    color: #ff5577;
+
+    transform:
+        translate(-2px, 0);
+
+    animation:
+
+        glitchTexto1
+        2s
+        infinite
+        linear alternate-reverse;
+
+}
+
+
+.glitch-text::after {
+
+    color: #55ffff;
+
+    transform:
+        translate(2px, 0);
+
+    animation:
+
+        glitchTexto2
+        1.5s
+        infinite
+        linear alternate-reverse;
+
+}
+
+
+@keyframes glitchTexto1 {
+
+    0% {
+        clip-path:
+            inset(10% 0 80% 0);
+    }
+
+    20% {
+        clip-path:
+            inset(50% 0 30% 0);
+    }
+
+    40% {
+        clip-path:
+            inset(20% 0 60% 0);
+    }
+
+    60% {
+        clip-path:
+            inset(70% 0 10% 0);
+    }
+
+    80% {
+        clip-path:
+            inset(40% 0 40% 0);
+    }
+
+    100% {
+        clip-path:
+            inset(0 0 90% 0);
+    }
+
+}
+
+
+@keyframes glitchTexto2 {
+
+    0% {
+        clip-path:
+            inset(80% 0 5% 0);
+    }
+
+    25% {
+        clip-path:
+            inset(20% 0 60% 0);
+    }
+
+    50% {
+        clip-path:
+            inset(60% 0 20% 0);
+    }
+
+    75% {
+        clip-path:
+            inset(10% 0 70% 0);
+    }
+
+    100% {
+        clip-path:
+            inset(40% 0 40% 0);
+    }
+
+}
+
+
+/* ==========================================
+   BOTONES
+========================================== */
+
+button {
+
+    background: transparent;
+
+    color: white;
+
+    border:
+
+        1px solid
+        #8888ff;
+
+    padding:
+
+        14px
+        40px;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition:
+        all
+        0.3s
+        ease;
+
+}
+
+
+button:hover {
+
+    background: #7777ff;
+
+    color: black;
+
+    box-shadow:
+
+        0 0 15px #7777ff,
+
+        0 0 30px #5555ff;
+
+    transform:
+        scale(1.05);
+
+}
+
+
+/* ==========================================
+   FORMULARIO
+========================================== */
+
+label {
+
+    display: block;
+
+    text-align: left;
+
+    color: #8888ff;
+
+    margin:
+
+        20px
+        0
+        8px;
+
+    letter-spacing: 2px;
+
+}
+
+
+input {
+
+    width: 100%;
+
+    padding: 14px;
+
+    background: #080810;
+
+    border:
+
+        1px solid
+        #444477;
+
+    color: white;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 15px;
+
+    outline: none;
+
+}
+
+
+input:focus {
+
+    border-color: #9999ff;
+
+    box-shadow:
+
+        0 0 12px
+        #5555ff;
+
+}
+
+
+#error {
+
+    color: #ff5577;
+
+    margin-top: 15px;
+
+}
+
+
+/* ==========================================
+   ESCÁNER
+========================================== */
+
+.scanner-box {
+
+    width: 90%;
+
+    max-width: 700px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    background:
+
+        rgba(
+            5,
+            5,
+            15,
+            0.95
+        );
+
+    border:
+
+        1px solid
+        #7777ff;
+
+    box-shadow:
+
+        0 0 30px
+        rgba(
+            80,
+            80,
+            255,
+            0.4
+        );
+
+}
+
+
+.scanner {
+
+    width: 260px;
+
+    height: 260px;
+
+    margin:
+
+        20px
+        auto
+        30px;
+
+    position: relative;
+
+    border:
+
+        1px solid
+        #5555ff;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(
+                80,
+                80,
+                255,
+                0.15
+            ),
+            transparent 70%
+        );
+
+}
+
+
+.scanner-target {
+
+    position: absolute;
+
+    width: 140px;
+
+    height: 140px;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
+
+    border:
+
+        1px solid
+        #7777ff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #9999ff;
+
+    font-size: 35px;
+
+}
+
+
+.scan-line {
+
+    position: absolute;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 2px;
+
+    background: #7777ff;
+
+    box-shadow:
+
+        0 0 15px
+        #7777ff;
+
+    animation:
+
+        scan
+        1.8s
+        infinite
+        linear;
+
+}
+
+
+@keyframes scan {
+
+    0% {
+
+        top: 0;
+
+    }
+
+    100% {
+
+        top: 100%;
+
+    }
+
+}
+
+
+/* ==========================================
+   ESQUINAS DEL ESCÁNER
+========================================== */
+
+.corner {
+
+    position: absolute;
+
+    width: 20px;
+
+    height: 20px;
+
+    border-color: #aaaaff;
+
+}
+
+
+.top-left {
+
+    top: -1px;
+    left: -1px;
+
+    border-top: 2px solid;
+    border-left: 2px solid;
+
+}
+
+
+.top-right {
+
+    top: -1px;
+    right: -1px;
+
+    border-top: 2px solid;
+    border-right: 2px solid;
+
+}
+
+
+.bottom-left {
+
+    bottom: -1px;
+    left: -1px;
+
+    border-bottom: 2px solid;
+    border-left: 2px solid;
+
+}
+
+
+.bottom-right {
+
+    bottom: -1px;
+    right: -1px;
+
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+
+}
+
+
+/* ==========================================
+   BARRA DEL ESCÁNER
+========================================== */
+
+.scanner-bar {
+
+    width: 100%;
+
+    height: 15px;
+
+    border:
+
+        1px solid
+        #7777ff;
+
+    margin-top: 20px;
+
+}
+
+
+#scannerProgress {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: #7777ff;
+
+    box-shadow:
+
+        0 0 15px
+        #7777ff;
+
+}
+
+
+#scannerPercent {
+
+    margin-top: 10px;
+
+    color: #777;
+
+}
+
+
+/* ==========================================
+   ANÁLISIS
+========================================== */
+
+.barra {
+
+    width: 100%;
+
+    height: 20px;
+
+    border:
+
+        1px solid
+        #7777ff;
+
+    background: #050509;
+
+    margin:
+
+        30px
+        0
+        10px;
+
+}
+
+
+#progreso {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: #7777ff;
+
+    box-shadow:
+
+        0 0 15px
+        #7777ff;
+
+}
+
+
+#porcentaje {
+
+    color: #aaa;
+
+    margin-bottom: 25px;
+
+}
+
+
+#analisisTexto {
+
+    text-align: left;
+
+    color: #888;
+
+    line-height: 2;
+
+}
+
+
+/* ==========================================
+   CONTADOR
+========================================== */
+
+.contador-box {
+
+    width: 95%;
+
+    max-width: 1100px;
+
+    padding: 50px;
+
+    text-align: center;
+
+    background:
+
+        rgba(
+            5,
+            5,
+            15,
+            0.95
+        );
+
+    border:
+
+        1px solid
+        #7777ff;
+
+    box-shadow:
+
+        0 0 20px
+        #5555ff,
+
+        0 0 60px
+        rgba(
+            70,
+            70,
+            255,
+            0.25
+        ),
+
+        inset 0 0 50px
+        rgba(
+            70,
+            70,
+            255,
+            0.08
+        );
+
+}
+
+
+.evento {
+
+    color: #aaa;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 10px;
+
+}
+
+
+#nombreFinal {
+
+    margin:
+
+        10px
+        0
+        5px;
+
+}
+
+
+.esperando {
+
+    color: #777;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 40px;
+
+}
+
+
+/* ==========================================
+   TIEMPO
+========================================== */
+
+.tiempo {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin: 30px 0;
+
+}
+
+
+.unidad {
+
+    min-width: 140px;
+
+    padding:
+
+        25px
+        15px;
+
+    background:
+
+        rgba(
+            30,
+            30,
+            70,
+            0.25
+        );
+
+    border:
+
+        1px solid
+        #5555aa;
+
+    box-shadow:
+
+        inset 0 0 20px
+        rgba(
+            100,
+            100,
+            255,
+            0.08
+        );
+
+}
+
+
+.unidad span {
+
+    display: block;
+
+    font-size: 50px;
+
+    font-weight: bold;
+
+    color: #aaaaff;
+
+    text-shadow:
+
+        0 0 10px
+        #7777ff,
+
+        0 0 25px
+        #5555ff;
+
+}
+
+
+.unidad small {
+
+    display: block;
+
+    margin-top: 10px;
+
+    color: #777;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   IVAN PROTOCOL
+========================================== */
+
+.estado {
+
+    margin-top: 40px;
+
+    padding-top: 20px;
+
+    border-top:
+
+        1px solid
+        #333355;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+
+}
+
+
+.estado p {
+
+    display: inline;
+
+    color: #777;
+
+}
+
+
+.estado span {
+
+    color: #66ffcc;
+
+    margin-left: 10px;
+
+    animation:
+
+        parpadeo
+        2s
+        infinite;
+
+}
+
+
+/* ==========================================
+   SIGNAL
+========================================== */
+
+.signal {
+
+    margin-top: 20px;
+
+    font-size: 10px;
+
+    color: #555;
+
+    letter-spacing: 2px;
+
+}
+
+
+.signal span {
+
+    color: #66ffcc;
+
+}
+
+
+/* ==========================================
+   PARPADEO
+========================================== */
+
+@keyframes parpadeo {
+
+    0%,
+    100% {
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        opacity: 0.4;
+
+    }
+
+}
+
+
+/* ==========================================
+   CELULAR
+========================================== */
+
+@media (max-width: 600px) {
+
+    .terminal {
+
+        width: 95%;
+
+        padding: 25px;
+
+    }
+
+
+    h1 {
+
+        font-size: 28px;
+
+        letter-spacing: 4px;
+
+    }
+
+
+    h2 {
+
+        font-size: 20px;
+
+    }
+
+
+    .scanner {
+
+        width: 210px;
+
+        height: 210px;
+
+    }
+
+
+    .contador-box {
+
+        width: 95%;
+
+        padding:
+
+            25px
+            15px;
+
+    }
+
+
+    .unidad {
+
+        min-width: 90px;
+
+        padding:
+
+            15px
+            8px;
+
+    }
+
+
+    .unidad span {
+
+        font-size: 30px;
+
+    }
+
+}
+
+/* ==========================================
+   IVAN PIXEL RECONSTRUCTION
+========================================== */
+
+.ivan-reconstruction {
+
+    margin: 25px auto;
+
+    text-align: center;
+
+    position: relative;
+
+}
+
+
+.ivan-status {
+
+    color: #9999ff;
+
+    letter-spacing: 4px;
+
+    font-size: 13px;
+
+    margin-bottom: 5px;
+
+    text-shadow:
+        0 0 8px #7777ff;
+
+}
+
+
+#ivanMensaje {
+
+    color: #666;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.ivan-frame {
+
+    position: relative;
+
+    width: 540px;
+
+    max-width: 90vw;
+
+    height: 330px;
+
+    margin: auto;
+
+    overflow: hidden;
+
+    border:
+
+        1px solid
+        #444477;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(70,70,120,0.15),
+            #020205 75%
+        );
+
+    box-shadow:
+
+        0 0 20px
+        rgba(80,80,255,0.25),
+
+        inset 0 0 30px
+        rgba(80,80,255,0.15);
+
+}
+
+
+/*
+   Canvas
+*/
+
+#ivanCanvas {
+
+    width: 297px;
+
+    height: 330px;
+
+    image-rendering: pixelated;
+
+    image-rendering: crisp-edges;
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 0;
+
+    transform: translateX(-50%);
+
+    opacity: 0;
+
+    transition:
+        opacity 0.5s ease;
+
+}
+
+
+/*
+   Línea de escaneo
+*/
+
+.ivan-scan {
+
+    position: absolute;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 2px;
+
+    background: #7777ff;
+
+    box-shadow:
+
+        0 0 10px
+        #7777ff,
+
+        0 0 25px
+        #5555ff;
+
+    opacity: 0.7;
+
+    animation:
+
+        ivanScan
+        2.5s
+        linear
+        infinite;
+
+}
+
+
+@keyframes ivanScan {
+
+    0% {
+
+        top: 0;
+
+    }
+
+    100% {
+
+        top: 100%;
+
+    }
+
+}
+
+
+#ivanPorcentaje {
+
+    margin-top: 10px;
+
+    color: #7777ff;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/*
+   Glitch del retrato
+*/
+
+.ivan-glitch {
+
+    animation:
+
+        ivanGlitch
+        0.15s
+        steps(2);
+
+}
+
+
+@keyframes ivanGlitch {
+
+    0% {
+
+        transform:
+            translateX(-50%)
+            translate(0);
+
+    }
+
+    25% {
+
+        transform:
+            translateX(-50%)
+            translate(-4px, 2px);
+
+        filter:
+            hue-rotate(90deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateX(-50%)
+            translate(5px, -2px);
+
+        filter:
+            hue-rotate(-90deg);
+
+    }
+
+    75% {
+
+        transform:
+            translateX(-50%)
+            translate(-2px, 1px);
+
+    }
+
+    100% {
+
+        transform:
+            translateX(-50%)
+            translate(0);
+
+    }
+
+}
+
+
+/*
+   En celular
+*/
+
+@media (max-width: 600px) {
+
+    .ivan-frame {
+
+        width: 90vw;
+
+        height: 300px;
+
+    }
+
+    #ivanCanvas {
+
+        width: 270px;
+
+        height: 300px;
+
+    }
+
+}
+/* =========================================
+   GLITCH GLOBAL // HELP WANTED STYLE
+========================================= */
+
+body.glitch-active {
+    animation: pantallaGlitch 0.18s steps(2);
+}
+
+
+/* Capas de interferencia de toda la pantalla */
+
+body.glitch-active::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(255,255,255,0.08) 3px,
+            transparent 4px
+        );
+
+    mix-blend-mode: screen;
+
+    animation:
+        scanlineGlitch
+        0.12s
+        steps(2)
+        infinite;
+
+}
+
+
+/* Bloques de interferencia */
+
+body.glitch-active::after {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100000;
+
+    pointer-events: none;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(255,0,60,0.10) 30%,
+            transparent 32%,
+            rgba(0,255,255,0.10) 68%,
+            transparent 70%
+        );
+
+    animation:
+        rgbGlitch
+        0.10s
+        steps(2)
+        infinite;
+
+}
+
+
+/* Movimiento brusco de pantalla */
+
+@keyframes pantallaGlitch {
+
+    0% {
+        transform: translate(0);
+        filter: none;
+    }
+
+    20% {
+        transform: translate(-5px, 2px);
+        filter: contrast(1.5);
+    }
+
+    40% {
+        transform: translate(6px, -2px);
+        filter: brightness(1.4);
+    }
+
+    60% {
+        transform: translate(-3px, 1px);
+        filter: hue-rotate(25deg);
+    }
+
+    80% {
+        transform: translate(4px, 0);
+        filter: contrast(1.8);
+    }
+
+    100% {
+        transform: translate(0);
+        filter: none;
+    }
+
+}
+
+
+/* Líneas horizontales */
+
+@keyframes scanlineGlitch {
+
+    0% {
+        transform: translateY(-10px);
+        opacity: 0.3;
+    }
+
+    30% {
+        transform: translateY(30px);
+        opacity: 0.8;
+    }
+
+    60% {
+        transform: translateY(-20px);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(10px);
+        opacity: 0.7;
+    }
+
+}
+
+
+/* Separación RGB */
+
+@keyframes rgbGlitch {
+
+    0% {
+        transform: translateX(0);
+        opacity: 0;
+    }
+
+    25% {
+        transform: translateX(-12px);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateX(15px);
+        opacity: 0.6;
+    }
+
+    75% {
+        transform: translateX(-7px);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateX(0);
+        opacity: 0;
+    }
+
+}

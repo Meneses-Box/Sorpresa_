@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ALIEN STAGE // SYSTEM</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+
+<body>
+
+    <!-- ==============================
+         PANTALLA DE ACCESO
+    =============================== -->
+
+    <main id="inicio" class="pantalla activa">
+
+        <div class="terminal">
+
+            <p class="mini-titulo">
+                ALIEN STAGE // SYSTEM
+            </p>
+
+            <div class="linea"></div>
+
+            <h1>
+                SUBJECT UNKNOWN
+            </h1>
+
+            <p>
+                Un evento especial ha sido detectado.
+            </p>
+
+            <p class="alerta">
+                ⚠ ACCESS RESTRICTED
+            </p>
+
+            <button onclick="acceder()">
+                ACCEDER
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==============================
+         FORMULARIO
+    =============================== -->
+
+    <main id="formulario" class="pantalla">
+
+        <div class="terminal">
+
+            <p class="mini-titulo">
+                ALIEN STAGE // DATABASE
+            </p>
+
+            <h2>
+                SUBJECT IDENTIFICATION
+            </h2>
+
+            <p>
+                Antes de continuar,
+                necesitamos algunos datos.
+            </p>
+
+
+            <label>
+                NOMBRE DEL SUJETO
+            </label>
+
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Escribe tu nombre..."
+            >
+
+
+            <label>
+                FECHA DEL EVENTO
+            </label>
+
+            <input
+                type="date"
+                id="cumple"
+            >
+
+
+            <button onclick="analizar()">
+                INICIAR ANÁLISIS
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==============================
+         PANTALLA DE ANÁLISIS
+    =============================== -->
+
+    <main id="analisis" class="pantalla">
+
+        <div class="terminal">
+
+            <p class="mini-titulo">
+                ALIEN STAGE // ANALYSIS
+            </p>
+
+            <h2 id="textoAnalisis">
+                INITIALIZING...
+            </h2>
+
+            <div class="scanner">
+
+                <div class="scanner-line"></div>
+
+            </div>
+
+            <p id="porcentaje">
+                SCANNING: 0%
+            </p>
+
+            <p id="mensajeAnalisis">
+                Searching database...
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==============================
+         PANTALLA FINAL
+    =============================== -->
+
+    <main id="contador" class="pantalla">
+
+        <div class="terminal contador-terminal">
+
+            <p class="mini-titulo">
+                ALIEN STAGE // SYSTEM
+            </p>
+
+
+            <div class="linea"></div>
+
+
+            <h2>
+                IVAN PROTOCOL
+            </h2>
+
+
+            <!-- RECONSTRUCCIÓN DE IVAN -->
+
+            <div class="ivan-reconstruction">
+
+                <p class="ivan-status">
+                    IVAN PROTOCOL DETECTED
+                </p>
+
+                <p id="ivanMensaje">
+                    RECONSTRUCTING VISUAL DATA...
+                </p>
+
+
+                <div class="ivan-frame">
+
+                    <canvas id="ivanCanvas"></canvas>
+
+                    <div class="ivan-scan"></div>
+
+                </div>
+
+
+                <p id="ivanPorcentaje">
+                    VISUAL DATA: 0%
+                </p>
+
+            </div>
+
+
+            <!-- CUENTA REGRESIVA -->
+
+            <p class="contador-titulo">
+                TIME REMAINING
+            </p>
+
+
+            <div class="tiempo">
+
+                <div class="unidad">
+
+                    <span id="semanas">
+                        00
+                    </span>
+
+                    <small>
+                        WEEKS
+                    </small>
+
+                </div>
+
+
+                <div class="unidad">
+
+                    <span id="dias">
+                        00
+                    </span>
+
+                    <small>
+                        DAYS
+                    </small>
+
+                </div>
+
+
+                <div class="unidad">
+
+                    <span id="horas">
+                        00
+                    </span>
+
+                    <small>
+                        HOURS
+                    </small>
+
+                </div>
+
+
+                <div class="unidad">
+
+                    <span id="minutos">
+                        00
+                    </span>
+
+                    <small>
+                        MINUTES
+                    </small>
+
+                </div>
+
+
+                <div class="unidad">
+
+                    <span id="segundos">
+                        00
+                    </span>
+
+                    <small>
+                        SECONDS
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="estado">
+
+                <p>
+                    IVAN PROTOCOL
+                </p>
+
+                <span>
+                    ● ACTIVE
+                </span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    =============================== -->
+
+    <script src="js/ivanPixels.js"></script>
+
+    <script src="js/script.js"></script>
+
+
+</body>
+
+</html>
